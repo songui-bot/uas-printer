@@ -1,0 +1,14 @@
+.git
+.gitignore
+.git_back
+.env
+.env.*
+!.env.example
+
+vendor/
+node_modules/
+
+Dockerfile.backup
+
+storage/logs/*
+bootstrap/cache/*
