@@ -1,9 +1,9 @@
 FROM php:8.4-apache
 
-# Installer les extensions PHP nécessaires à Laravel
+# Installer les extensions PHP nécessaires à Laravel + PostgreSQL (Supabase)
 RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev libonig-dev \
-    && docker-php-ext-install zip mbstring
+    git unzip libzip-dev libonig-dev libpq-dev \
+    && docker-php-ext-install zip mbstring pdo_pgsql
 
 # Activer mod_rewrite d'Apache
 RUN a2enmod rewrite
@@ -24,5 +24,5 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Démarrer Apache sur le port de Render
-CMD sed -i "s/80/${PORT:-80}/g" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && apache2-foreground
+# Démarrer Apache et lancer les migrations sur le port de Render
+CMD sed -i "s/80/${PORT:-80}/g" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && php artisan migrate --force && apache2-foreground
