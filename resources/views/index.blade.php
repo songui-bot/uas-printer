@@ -6,14 +6,13 @@
     <title>UAS-Print</title>
     <style>
         body {
-            background-color: dark;
+            background-color: #121212;
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            background-color: #f4f6f9;
         }
         .box {
             background: white;
