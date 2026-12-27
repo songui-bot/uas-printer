@@ -6,7 +6,7 @@
     <title>UAS-Print</title>
     <style>
         body {
-            background: dark;
+            background-color: dark;
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
