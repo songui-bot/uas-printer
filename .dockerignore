@@ -1,14 +1,25 @@
-.git
-.gitignore
-.git_back
+# Dépendances (seront réinstallées proprement par composer install)
+/vendor
+/node_modules
+
+# Fichiers d'environnement et secrets locaux
 .env
 .env.*
 !.env.example
 
-vendor/
-node_modules/
+# Fichiers Git et éditeur (PhpStorm, VSCode)
+.git
+.gitignore
+.idea
+.vscode
 
-Dockerfile.backup
+# Fichiers temporaires, logs et caches locaux
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*
 
-storage/logs/*
-bootstrap/cache/*
+# Tests et documentation
+/tests
+README.md
